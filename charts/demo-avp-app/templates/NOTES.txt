@@ -1,0 +1,8 @@
+1. Check resources:
+   kubectl get secret {{ .Values.secret.name }} -n {{ include "demo-avp-app.namespace" . }}
+   kubectl get deploy {{ include "demo-avp-app.fullname" . }} -n {{ include "demo-avp-app.namespace" . }}
+   kubectl get svc {{ include "demo-avp-app.fullname" . }} -n {{ include "demo-avp-app.namespace" . }}
+
+2. Verify mounted secrets:
+   kubectl exec -it deploy/{{ include "demo-avp-app.fullname" . }} -n {{ include "demo-avp-app.namespace" . }} -- ls {{ .Values.secret.mountPath }}
+   kubectl exec -it deploy/{{ include "demo-avp-app.fullname" . }} -n {{ include "demo-avp-app.namespace" . }} -- cat {{ .Values.secret.mountPath }}/name

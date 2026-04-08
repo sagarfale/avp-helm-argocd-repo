@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: demo-avp-app
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: YOUR_GITHUB_REPO_URL
+    targetRevision: main
+    path: charts/demo-avp-app
+    plugin:
+      name: argocd-vault-plugin-helm
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

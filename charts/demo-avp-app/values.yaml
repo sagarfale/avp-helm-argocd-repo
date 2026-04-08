@@ -1,0 +1,36 @@
+nameOverride: ""
+fullnameOverride: ""
+
+namespaceOverride: default
+
+image:
+  repository: busybox
+  tag: "1.36"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+service:
+  enabled: true
+  type: ClusterIP
+  port: 8080
+
+container:
+  command:
+    - sh
+    - -c
+    - |
+      echo "Demo app started";
+      sleep 3600
+  port: 8080
+
+secret:
+  name: user-details
+  keyVaultName: sagar-kv-canada-test
+  keyVaultSecretName: user-details
+  mountPath: /mnt/secrets
+
+resources: {}
+
+podAnnotations: {}
+podLabels: {}
